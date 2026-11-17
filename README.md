@@ -117,6 +117,46 @@ tagging pipeline only tags a version explicitly requested in
 published. Until then, use a verified exact commit SHA. Existing
 `tokens.css` consumers do not change appearance by opting out.
 
+## Taste: the bitbaum-design agent skill
+
+Tokens make the products consistent; they do not make them beautiful. An
+agent left alone picks no direction and never looks at what it built. The
+[`bitbaum-design`](./skills/bitbaum-design/SKILL.md) skill ships in this
+package and makes every agent that builds a screen:
+
+1. **Decide**: write a five-line brief and pick one art direction
+   ([`directions.md`](./skills/bitbaum-design/directions.md): `house` inside
+   apps; `gallery`, `editorial`, `swiss`, `instrument`, `warm`, `luxe` for
+   public surfaces).
+2. **Build on the system**: these tokens, `composition.css`, the self-hosted
+   faces and the `@bitbaum/*` kits. Never beside them.
+3. **Compose** by the rules that separate designed from generated, and strip
+   the patterns in [`critique.md`](./skills/bitbaum-design/critique.md).
+4. **Look**: [`look.mjs`](./skills/bitbaum-design/look.mjs) screenshots the
+   page at 390px and 1440px in light and dark; the agent scores it against
+   the rubric, fixes the weakest row and shoots again before the PR.
+
+A worked example of the `gallery` direction, built only on this package:
+[`examples/gallery.html`](./skills/bitbaum-design/examples/gallery.html).
+
+Install it wherever agents work:
+
+```bash
+# any app that depends on @bitbaum/design-tokens: copy the skill in, commit it
+pnpm exec design-tokens-skill            # → .claude/skills/bitbaum-design
+pnpm exec design-tokens-skill --check    # CI: fail when the copy is stale
+
+# Claude Code, for a person's own machine (inside Claude Code)
+/plugin marketplace add bitbaum/design-tokens
+/plugin install bitbaum-design@bitbaum
+
+# Codex, Cursor and other agents that read SKILL.md
+npx skills add bitbaum/design-tokens
+```
+
+No Figma, no paid plugin, no network call at build time: the skill is
+markdown, one example page and one screenshot script.
+
 ## The contract
 
 Components declare **intent**, never mechanics.

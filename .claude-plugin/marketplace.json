@@ -1,0 +1,11 @@
+{
+  "name": "bitbaum",
+  "owner": { "name": "bitbaum" },
+  "plugins": [
+    {
+      "name": "bitbaum-design",
+      "source": "./",
+      "description": "Make screens look designed, not generated: one art direction, built on @bitbaum/design-tokens, screenshotted and critiqued before it ships."
+    }
+  ]
+}

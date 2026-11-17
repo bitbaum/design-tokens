@@ -1,0 +1,244 @@
+<!doctype html>
+<!--
+  Reference for the "gallery" direction (directions.md). Open it from the
+  package root with any static server, or screenshot it with look.mjs.
+  Every number on it is a count taken from this package; keep it that way.
+-->
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>bitbaum design — gallery direction</title>
+    <link rel="stylesheet" href="../../../tokens.css" />
+    <style>
+      @font-face {
+        font-family: 'Geist';
+        src: url('../../../fonts/geist/geist-latin.woff2') format('woff2');
+        font-weight: 100 900;
+        font-display: swap;
+      }
+
+      .direction-gallery {
+        --font-display: 'Geist', system-ui, sans-serif;
+        --font-sans: 'Geist', system-ui, sans-serif;
+        --font-display-weight: 700;
+        --tracking-display: -0.04em;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      body {
+        background: hsl(var(--surface-page));
+        color: hsl(var(--text-primary));
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .card {
+        position: relative;
+        min-height: 100svh;
+        display: grid;
+        grid-template-columns: 1fr minmax(0, 36rem);
+        grid-template-rows: auto 1fr auto;
+        padding: clamp(1.5rem, 3.5vw, 3rem);
+        overflow: hidden;
+        isolation: isolate;
+      }
+
+      /* The image is the colour. It sits behind everything and fades into
+         the page on the text side so the copy reads on calm ground. */
+      .card__art {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+          linear-gradient(
+            90deg,
+            transparent 20%,
+            hsl(var(--surface-page) / 0.85) 58%,
+            hsl(var(--surface-page)) 78%
+          ),
+          linear-gradient(0deg, hsl(var(--surface-page) / 0.9), transparent 30%),
+          url('monk-by-the-sea.webp') left center / cover no-repeat;
+      }
+
+      .kicker {
+        grid-column: 1 / -1;
+        font-weight: 500;
+        font-size: 0.75rem;
+        letter-spacing: var(--tracking-caps, 0.16em);
+        text-transform: uppercase;
+        color: hsl(var(--text-primary) / 0.8);
+      }
+
+      .copy {
+        grid-column: 2;
+        align-self: center;
+        padding-block: 3rem;
+      }
+
+      h1 {
+        font-family: var(--font-display);
+        font-weight: var(--font-display-weight);
+        letter-spacing: var(--tracking-display);
+        font-size: clamp(2.75rem, 5.2vw, 4.5rem);
+        line-height: 0.98;
+      }
+
+      .lede {
+        margin-top: 1.25rem;
+        max-width: 34rem;
+        font-size: 1.125rem;
+        line-height: 1.55;
+        color: hsl(var(--text-secondary));
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2.75rem 2rem;
+        margin-top: 3rem;
+      }
+
+      .stat__value {
+        font-family: var(--font-display);
+        font-weight: var(--font-display-weight);
+        letter-spacing: var(--tracking-display);
+        font-size: clamp(3rem, 5vw, 4.25rem);
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .stat__unit {
+        font-size: 1.25rem;
+        font-weight: 400;
+        letter-spacing: 0;
+        color: hsl(var(--text-secondary));
+        margin-left: 0.35rem;
+      }
+
+      .stat__label {
+        margin-top: 0.75rem;
+        color: hsl(var(--text-secondary));
+        line-height: 1.45;
+      }
+
+      .stat__label b {
+        color: hsl(var(--text-primary));
+        font-weight: 600;
+      }
+
+      .proof {
+        margin-top: 2.75rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid hsl(var(--border-subtle));
+        display: grid;
+        gap: 0.6rem;
+        color: hsl(var(--text-secondary));
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .proof b {
+        color: hsl(var(--text-primary));
+        font-weight: 600;
+      }
+
+      .foot {
+        grid-column: 1 / -1;
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        font-size: 0.875rem;
+        color: hsl(var(--text-secondary));
+      }
+
+      .foot a {
+        color: hsl(var(--text-primary));
+        text-decoration: none;
+      }
+
+      @media (max-width: 760px) {
+        .card {
+          grid-template-columns: 1fr;
+        }
+        .copy {
+          grid-column: 1;
+          padding-top: 38vh;
+        }
+        .card__art {
+          inset: 0 0 auto 0;
+          height: 72svh;
+          background:
+            linear-gradient(
+              180deg,
+              transparent 35%,
+              hsl(var(--surface-page) / 0.8) 75%,
+              hsl(var(--surface-page)) 100%
+            ),
+            url('monk-by-the-sea.webp') 12% center / cover no-repeat;
+        }
+        .stats {
+          gap: 2rem 1.25rem;
+        }
+        .foot {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card direction-gallery">
+      <div class="card__art" role="img" aria-label="Monk by the Sea, Caspar David Friedrich"></div>
+
+      <p class="kicker">bitbaum · design-tokens · MIT</p>
+
+      <section class="copy">
+        <h1>Designed,<br />not generated.</h1>
+        <p class="lede">
+          An agent skill that gives every bitbaum app a point of view. One direction, built on our
+          tokens, then screenshotted and critiqued until it holds up.
+        </p>
+
+        <div class="stats">
+          <div>
+            <div class="stat__value">7<span class="stat__unit">directions</span></div>
+            <p class="stat__label">
+              house, gallery, editorial,<br /><b>swiss, instrument, warm, luxe</b>
+            </p>
+          </div>
+          <div>
+            <div class="stat__value">4<span class="stat__unit">shots</span></div>
+            <p class="stat__label">
+              per page, every round<br /><b>390 · 1440 px</b> · light · dark
+            </p>
+          </div>
+          <div>
+            <div class="stat__value">8<span class="stat__unit">rows</span></div>
+            <p class="stat__label">
+              in the critique rubric<br /><b>4 of 5</b> on every row to ship
+            </p>
+          </div>
+          <div>
+            <div class="stat__value">11<span class="stat__unit">faces</span></div>
+            <p class="stat__label">self-hosted, no font CDN<br /><b>Geist</b> on this page</p>
+          </div>
+        </div>
+
+        <ul class="proof">
+          <li><b>Claude Code</b> · /plugin marketplace add bitbaum/design-tokens</li>
+          <li><b>Any app on the tokens</b> · pnpm exec design-tokens-skill</li>
+          <li><b>Codex, Cursor and others</b> · npx skills add bitbaum/design-tokens</li>
+        </ul>
+      </section>
+
+      <footer class="foot">
+        <a href="https://github.com/bitbaum/design-tokens">github.com/bitbaum/design-tokens</a>
+        <span>Monk by the Sea · Caspar David Friedrich, 1808–10</span>
+      </footer>
+    </main>
+  </body>
+</html>
