@@ -151,7 +151,8 @@
         grid-column: 1 / -1;
         display: flex;
         justify-content: space-between;
-        gap: 1rem;
+        align-items: center;
+        gap: 0 1rem;
         font-size: 0.875rem;
         color: hsl(var(--text-secondary));
       }
@@ -159,6 +160,9 @@
       .foot a {
         color: hsl(var(--text-primary));
         text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
       }
 
       @media (max-width: 760px) {

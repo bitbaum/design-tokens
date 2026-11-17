@@ -52,6 +52,44 @@ behind a column of large numbers.
 - Never: icons, cards, buttons in the composition, more than one image,
   colour in the image.
 
+## frontier — the launch-site genre (our most-used public direction)
+
+For: product launches, model and engine pages, Loki's public site and
+changelog, anything that should feel like the frontier-tech sites the owner
+admires (the near-black, one-statement-per-screen language of the space and
+AI labs). Loki's own CSS already speaks it (`src/app/globals.css`: the
+changelog, the terminal, `.ui-btn-primary`); this is that language written
+down so every product can use it. It is a genre, not a copy: never borrow
+another company's name, marks, photos, copy or page structure.
+
+- Faces: Geist for everything; Geist Mono for labels, versions and figures
+  that are specs. Display at **400–500 weight**, not bold — size does the
+  shouting (64–128px, tracking −0.03 to −0.045em, line-height 0.95–1.05).
+- Palette: true near-black page (`#000`–`#0a0a0a`) and white. Every other
+  tone is white at an opacity: 70% body, 50% secondary, 40% labels, 10–14%
+  hairlines, 4–6% raised panels. **No accent colour**; colour only means
+  status (live, failed). The one filled button is white with black text,
+  pill or 8px radius; secondary is text with an arrow.
+- Signature:
+  - **One statement per viewport.** Each section is a full screen (or close
+    to it): a mono label, one huge line, one sentence, one action.
+  - **Cinematic imagery**: full-bleed photography or real product output
+    on black — a planet, a machine, a render, a terminal — darkened at the
+    edges so it melts into the page. Real footage or a still from it; never
+    an illustration.
+  - **Spec rows**: small mono labels over big numerals in a hairline grid,
+    like a data sheet (`VERSION`, `RELEASES`, `LATENCY`).
+  - **Minimal chrome**: a thin top bar with the wordmark left, three to five
+    words right, one button. Footer is a quiet grid of links in 40% white.
+  - **Soft separation**: hairlines or a 4% panel, never a hard border box,
+    never a shadow.
+  - **Motion**: a slow fade-and-rise on entry (600–900ms, ease-out, 8–16px),
+    once. Nothing loops except a live-status dot. All of it off under
+    `prefers-reduced-motion`.
+- Never: gradients on text, glows, neon, glassmorphism, stock "space"
+  illustrations, starfield wallpapers behind body copy, more than one
+  filled button per screen, orange.
+
 ## editorial — the long read
 
 For: articles, essays, research pages (Substrata), annual reports, about pages.

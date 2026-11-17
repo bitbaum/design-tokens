@@ -77,3 +77,29 @@ test('Claude Code plugin manifests point at this repository root', () => {
     [['bitbaum-design', './']],
   );
 });
+
+test('the in-page audit is shipped and loadable as one function', () => {
+  const src = fs.readFileSync(path.join(dir, 'audit.js'), 'utf8');
+  assert.match(src, /function bitbaumDesignAudit\(/);
+  const look = fs.readFileSync(path.join(dir, 'look.mjs'), 'utf8');
+  assert.match(look, /audit\.js/);
+  assert.match(look, /--strict/);
+  // Compiles as a standalone script, the way look.mjs injects it.
+  new Function(`${src}\nreturn bitbaumDesignAudit;`);
+});
+
+test('every direction named in SKILL.md exists in directions.md', () => {
+  const directions = fs.readFileSync(path.join(dir, 'directions.md'), 'utf8');
+  for (const name of [
+    'house',
+    'frontier',
+    'gallery',
+    'editorial',
+    'swiss',
+    'instrument',
+    'warm',
+    'luxe',
+  ]) {
+    assert.match(directions, new RegExp(`^## ${name} — `, 'm'), `directions.md has no ${name}`);
+  }
+});

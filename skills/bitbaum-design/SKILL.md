@@ -33,7 +33,9 @@ What we leave out:                         … (at least three things a generic 
   action, accent only where fleet allows it. Beauty there comes from
   hierarchy, spacing, numbers and restraint, not from a new palette.
 - **Public surfaces** (landing pages, launch cards, READMEs rendered as
-  pages, decks, case studies, client sites) may choose any direction.
+  pages, decks, case studies, client sites) may choose any direction. For
+  our own products the default public direction is `frontier`; choose
+  another only when the audience calls for it (care, editorial, a studio).
 - **A client's site** keeps the token *names* and replaces the *values*
   (fleet `SHARED.md`, design-tokens row). The direction is applied to their
   values, never to ours.
@@ -101,8 +103,15 @@ with `prefers-reduced-motion`. No scroll-jacking, no parallax on text.
 **Every fact is real.** Big numbers are only beautiful if they are true:
 each one needs a source you opened (fleet: "Nothing made up").
 
-A worked example of the `gallery` direction, built only on these tokens, is
-[examples/gallery.html](examples/gallery.html). Copy its structure, not its words.
+Two worked examples, built only on these tokens, every fact sourced:
+[examples/frontier.html](examples/frontier.html) (the launch-site genre) and
+[examples/gallery.html](examples/gallery.html) (an art-directed card). Copy
+their structure, not their words.
+
+`tokens.css` ships a few global classes of its own (`.eyebrow`, `.wordmark`
+among them). Name a page's classes after what they are in that page
+(`.kicker`, `.brand`) so a token primitive does not restyle them; both
+examples hit this, and only the screenshot showed it.
 
 The full list of patterns that make a page look generated is in
 [critique.md](critique.md). Read it before step 4.
@@ -120,9 +129,13 @@ node node_modules/@bitbaum/design-tokens/skills/bitbaum-design/look.mjs http://l
 `look.mjs` uses the project's Playwright (it tells you how to add it if the
 project has none) to save phone (390px) and desktop (1440px) screenshots,
 light and dark, into `.design-look/` — add that folder to `.gitignore`. It
-flags any page that scrolls sideways. Open every image, then:
+also runs an audit in every shot (`audit.js`): text contrast against the
+real backdrop, the 12px floor, 44px phone targets, sideways scroll, more than
+three faces or nine sizes, alt text, broken images and generic marketing
+words, written to `report.json`. `--strict` exits 1 on any error, for CI.
+The audit measures; it cannot see. Open every image, then:
 
-1. Score it against the rubric in [critique.md](critique.md). Write the
+1. Fix every audit error. Then score it against the rubric in [critique.md](critique.md). Write the
    scores down.
 2. Fix the lowest-scoring item. Re-run `look.mjs`. Look again.
 3. Stop when every row scores 4+, or after three rounds, and say which rows
