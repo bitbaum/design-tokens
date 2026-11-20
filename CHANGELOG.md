@@ -7,6 +7,19 @@ Application adoption and deployment evidence are tracked separately.
 
 ## Unreleased
 
+- **1.8.0: the `bitbaum-design` agent skill** (`skills/bitbaum-design`). One
+  art direction per screen (`house` inside apps; `frontier`, the near-black
+  launch-site genre, as the default public one; six more),
+  composition rules, an anti-generated-look checklist and an 8-row critique
+  rubric, and `look.mjs`, which screenshots a page at 390px and 1440px in light and dark
+  and audits every shot (contrast against the real backdrop, 12px floor,
+  44px targets, overflow, type sprawl, alt text, generic words; `--strict`
+  for CI) so the agent checks its work before the PR. Worked `frontier` and
+  `gallery` examples, every fact sourced. Installs with the new
+  `design-tokens-skill` bin (copies into `.claude/skills`; `--check` for CI),
+  as a Claude Code plugin (`.claude-plugin/`), or with `npx skills add`.
+  `test/skill.test.js` keeps its links, faces and manifests honest.
+
 - Secondary and tertiary text also clear WCAG AA on `--surface-overlay`
   (menus, popovers, sheets). Tertiary 44% -> 42% in light (was 4.32:1 on
   overlay) and 55% -> 58% in dark (was 4.20:1); secondary 40% -> 30% in light

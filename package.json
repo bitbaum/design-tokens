@@ -1,6 +1,6 @@
 {
   "name": "@bitbaum/design-tokens",
-  "version": "1.7.1",
+  "version": "1.8.0",
   "packageManager": "pnpm@11.25.0",
   "engines": {
     "node": ">=20"
@@ -9,7 +9,7 @@
     "access": "public",
     "provenance": true
   },
-  "description": "Design SSOT for OrangeCat, Loki and Solon — tokens, self-hosted faces, the Tailwind preset that maps them, next/font/local calls for every face the fleet's apps use, and every product's mark.",
+  "description": "Design SSOT for OrangeCat, Loki and Solon \u2014 tokens, self-hosted faces, the Tailwind preset that maps them, next/font/local calls for every face the fleet's apps use, and every product's mark, and the bitbaum-design agent skill that makes screens look designed rather than generated.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -22,7 +22,9 @@
     "next-fonts.mjs",
     "fonts",
     "og",
-    "marks"
+    "marks",
+    "skills",
+    ".claude-plugin"
   ],
   "exports": {
     "./tokens.css": "./tokens.css",
@@ -38,10 +40,12 @@
       "types": "./marks/index.d.mts",
       "default": "./marks/index.mjs"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./skills/*": "./skills/*"
   },
   "bin": {
-    "design-tokens-next-fonts": "./next-fonts.mjs"
+    "design-tokens-next-fonts": "./next-fonts.mjs",
+    "design-tokens-skill": "./skills/install.mjs"
   },
   "sideEffects": [
     "*.css"

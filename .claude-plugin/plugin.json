@@ -1,0 +1,8 @@
+{
+  "name": "bitbaum-design",
+  "description": "Make screens look designed, not generated: one art direction, built on @bitbaum/design-tokens, screenshotted and critiqued before it ships.",
+  "version": "1.8.0",
+  "author": { "name": "bitbaum" },
+  "homepage": "https://github.com/bitbaum/design-tokens",
+  "license": "MIT"
+}
