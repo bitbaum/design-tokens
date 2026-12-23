@@ -7,6 +7,10 @@ Application adoption and deployment evidence are tracked separately.
 
 ## Unreleased
 
+- `border-subtle` and `divide-subtle` work. The preset named only
+  `border-default`, so the other two, written in most products, generated no
+  CSS and drew their lines in the text colour.
+
 - **1.8.0: the `bitbaum-design` agent skill** (`skills/bitbaum-design`). One
   art direction per screen (`house` inside apps; `frontier`, the near-black
   launch-site genre, as the default public one; six more),
